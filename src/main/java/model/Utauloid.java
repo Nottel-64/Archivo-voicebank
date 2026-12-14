@@ -1,4 +1,6 @@
 package model;
 
-public class Utauloid {
+public class Utauloid extends VoiceBank implements Copyright {
+
+
 }

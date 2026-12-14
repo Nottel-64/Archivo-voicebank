@@ -1,4 +1,4 @@
 package model;
 
-public class Vocaloid {
+public class Vocaloid extends VoiceBank {
 }

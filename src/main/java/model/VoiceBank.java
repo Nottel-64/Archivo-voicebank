@@ -14,6 +14,9 @@ public abstract class VoiceBank {
         setNombre(nombre);
         setMaxOctavas(maxOctavas);
         setMinOctavas(minOctavas);
+        if (this.minOctavas > this.maxOctavas) {
+            throw new IllegalArgumentException("ERROR OCTAVAS: la octava mínima no puede ser mayor que la máxima.");
+        }
     }
 
     public abstract double calcularCostofinal();
@@ -34,7 +37,7 @@ public abstract class VoiceBank {
     public double getMaxOctavas() { return maxOctavas; }
     public void setMaxOctavas(double maxOctavas) {
         if ( maxOctavas < 1.5 || maxOctavas > 3.5 ) {
-            throw new IllegalArgumentException("ERROR OCTVA MINIMA: Debe ser en el rango de 1.5 y 3.5\n Respetar punto decimal.");
+            throw new IllegalArgumentException("ERROR OCTAVA MAXIMA: Debe estar en el rango de 1.5 a 3.5.\n Respetar punto decimal.");
         }
         this.maxOctavas = maxOctavas;
     }
@@ -42,7 +45,7 @@ public abstract class VoiceBank {
     public double getMinOctavas() { return minOctavas; }
     public void setMinOctavas(double minOctavas) {
         if ( minOctavas < 1.5 || minOctavas > 3.5 ) {
-            throw new IllegalArgumentException("ERROR OCTVA MAXIMA: Debe ser en el rango de 1.5 y 3.5\n Respetar punto decimal.");
+            throw new IllegalArgumentException("ERROR OCTAVA MINIMA: Debe estar en el rango de 1.5 a 3.5.\n Respetar punto decimal.");
         }
         this.minOctavas = minOctavas;
     }

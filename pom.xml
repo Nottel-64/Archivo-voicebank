@@ -54,8 +54,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>19</source>
-                    <target>19</target>
+                    <release>17</release>
                 </configuration>
             </plugin>
             <plugin>
@@ -67,9 +66,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>
-                                com.example.archivo_vocaloid_examen/com.example.archivo_vocaloid_examen.HelloApplication
-                            </mainClass>
+                            <mainClass>App</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>

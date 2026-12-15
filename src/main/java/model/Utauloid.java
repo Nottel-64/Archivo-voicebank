@@ -16,6 +16,15 @@ public class Utauloid extends VoiceBank implements Copyright {
 
     public Utauloid(String nombre, double maxOctavas, double minOctavas, int ultimaUpdate) {
         super(nombre, maxOctavas, minOctavas);
+        setUltimaUpdate(ultimaUpdate);
+    }
+
+    public int getUltimaUpdate() { return ultimaUpdate; }
+
+    public void setUltimaUpdate(int ultimaUpdate) {
+        if (ultimaUpdate < 0) {
+            throw new IllegalArgumentException("ERROR ULTIMA UPDATE: no puede ser negativa.");
+        }
         this.ultimaUpdate = ultimaUpdate;
     }
 

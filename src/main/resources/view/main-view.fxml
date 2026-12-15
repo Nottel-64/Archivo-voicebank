@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" styleClass="fondo" prefWidth="780.0" prefHeight="640.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.MainController">
+    <padding>
+        <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+    </padding>
+
+    <Label text="Registros de VoiceBank" styleClass="titulo"/>
+
+    <GridPane hgap="12.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0" prefWidth="130.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipo" prefWidth="220.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" promptText="Ej: Hatsune Miku" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Octava máxima" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMaxOctavas" promptText="Entre 1.5 y 3.5" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Octava mínima" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMinOctavas" promptText="Entre 1.5 y 3.5" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <HBox fx:id="panelVocaloid" spacing="20.0" GridPane.rowIndex="4" GridPane.columnIndex="1">
+            <CheckBox fx:id="chkDemo" text="Tiene demo"/>
+            <CheckBox fx:id="chkPreReserva" text="Se puede pre-reservar"/>
+        </HBox>
+
+        <HBox fx:id="panelUtauloid" spacing="20.0" GridPane.rowIndex="5" GridPane.columnIndex="1">
+            <TextField fx:id="txtUltimaUpdate" promptText="Última actualización (entero)" prefWidth="240.0"/>
+            <CheckBox fx:id="chkCopyright" text="Tiene copyright"/>
+        </HBox>
+    </GridPane>
+
+    <HBox spacing="10.0">
+        <Button text="Agregar" onAction="#onAgregar"/>
+        <Button text="Limpiar" onAction="#onLimpiar"/>
+        <Button text="Eliminar seleccionado" onAction="#onEliminar"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" wrapText="true"/>
+
+    <TableView fx:id="tablaBancos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50.0"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100.0"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="230.0"/>
+            <TableColumn fx:id="colMax" text="Octava máx." prefWidth="100.0"/>
+            <TableColumn fx:id="colMin" text="Octava mín." prefWidth="100.0"/>
+            <TableColumn fx:id="colCosto" text="Costo final" prefWidth="150.0"/>
+        </columns>
+    </TableView>
+</VBox>

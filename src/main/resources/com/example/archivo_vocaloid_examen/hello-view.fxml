@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="540.0" prefWidth="1020.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.librovivo.controller.MainController">
+<BorderPane prefHeight="540.0" prefWidth="1020.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
     <padding>
         <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
     </padding>
@@ -33,49 +33,50 @@
                 </HBox>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
-                        <Label prefWidth="140.0" text="Nombre" />
-                        <ComboBox fx:id="cbTitulo" editable="true" prefWidth="210.0" promptText="Elija o escriba..." />
+                        <Label prefWidth="140.0" text="Nombre:" />
+                        <ComboBox fx:id="cbNombre" editable="true" prefWidth="210.0" promptText="Elija o escriba..." />
                     </children>
                 </HBox>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
-                        <Label prefWidth="140.0" text="Octava maxima:" />
-                        <TextField fx:id="txtAnio" prefWidth="100.0" />
+                        <Label prefWidth="140.0" text="Octava máxima:" />
+                        <TextField fx:id="txtMaxOctavas" prefWidth="100.0" />
                     </children>
                 </HBox>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
-                        <Label prefWidth="140.0" text="Octava minima:" />
-                        <TextField fx:id="txtCopias" prefWidth="100.0" />
+                        <Label prefWidth="140.0" text="Octava mínima:" />
+                        <TextField fx:id="txtMinOctavas" prefWidth="100.0" />
                     </children>
                 </HBox>
 
-                <!-- Datos del libro (se deshabilita si el tipo no es Libro) -->
-                <VBox fx:id="panelLibro" spacing="8.0" styleClass="panel-tipo">
+                <!-- Datos del Vocaloid (se deshabilita si el tipo no es Vocaloid) -->
+                <VBox fx:id="panelVocaloid" spacing="8.0" styleClass="panel-tipo">
                     <padding>
                         <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                     </padding>
                     <children>
                         <Label styleClass="subtitulo" text="Datos del Vocaloid" />
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" />
-                        <CheckBox fx:id="chkBuenEstado" mnemonicParsing="false" text="¿Tiene Demo?" />
-                        <CheckBox fx:id="chkReservado" mnemonicParsing="false" text="¿Se puede Pre-Reservar?" />
+                        <CheckBox fx:id="chkTieneDemo" mnemonicParsing="false" text="¿Tiene Demo?" />
+                        <CheckBox fx:id="chkPreReserva" mnemonicParsing="false" text="¿Se puede Pre-Reservar?" />
                     </children>
                 </VBox>
 
-                <!-- Datos del audiolibro (se deshabilita si el tipo no es AudioLibro) -->
-                <VBox fx:id="panelAudioLibro" spacing="8.0" styleClass="panel-tipo">
+                <!-- Datos del Utauloid (se deshabilita si el tipo no es Utauloid) -->
+                <VBox fx:id="panelUtauloid" spacing="8.0" styleClass="panel-tipo">
                     <padding>
                         <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                     </padding>
+                    <children>
                         <Label styleClass="subtitulo" text="Datos del Utauloid" />
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <children>
-                                <Label prefHeight="18.0" prefWidth="234.0" text="Ultima actualizacion (meses):" />
-                                <TextField fx:id="txtDuracion" prefWidth="200.0" />
-                                <CheckBox fx:id="chkCopyright" mnemonicParsing="false" text="¿Tiene Copyright?" />
+                                <Label prefHeight="18.0" prefWidth="210.0" text="Última actualización (meses):" />
+                                <TextField fx:id="txtUltimaUpdate" prefWidth="90.0" />
                             </children>
                         </HBox>
+                        <CheckBox fx:id="chkCopyright" mnemonicParsing="false" text="¿Tiene Copyright?" />
+                    </children>
                 </VBox>
 
                 <!-- Espaciador: crece y empuja los botones al fondo, a la misma altura que Eliminar -->
@@ -97,12 +98,12 @@
     <center>
         <VBox spacing="10.0">
             <children>
-                <TableView fx:id="tablaMateriales" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tablaVoiceBanks" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo" />
-                        <TableColumn fx:id="colTitulo" prefWidth="129.0" text="Nombre" />
-                        <TableColumn fx:id="colAnio" prefWidth="116.0" text="Octava Maxima" />
-                        <TableColumn fx:id="colCopias" prefWidth="127.0" text="Octava Minima" />
+                        <TableColumn fx:id="colNombre" prefWidth="129.0" text="Nombre" />
+                        <TableColumn fx:id="colMaxOctavas" prefWidth="116.0" text="Octava Máxima" />
+                        <TableColumn fx:id="colMinOctavas" prefWidth="127.0" text="Octava Mínima" />
                         <TableColumn fx:id="colCosto" prefWidth="98.0" text="Costo final" />
                     </columns>
                 </TableView>

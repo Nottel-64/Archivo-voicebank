@@ -9,6 +9,22 @@ public class Vocaloid extends VoiceBank {
     private boolean tieneDemo;
     private boolean sePuedePreReservar;
 
+    public Vocaloid() {
+    }
+
+    public Vocaloid(String nombre, double maxOctavas, double minOctavas,
+                    boolean tieneDemo, boolean sePuedePreReservar) {
+        super(nombre, maxOctavas, minOctavas);
+        this.tieneDemo = tieneDemo;
+        this.sePuedePreReservar = sePuedePreReservar;
+    }
+
+    public boolean isTieneDemo() { return tieneDemo; }
+    public void setTieneDemo(boolean tieneDemo) { this.tieneDemo = tieneDemo; }
+
+    public boolean isSePuedePreReservar() { return sePuedePreReservar; }
+    public void setSePuedePreReservar(boolean sePuedePreReservar) { this.sePuedePreReservar = sePuedePreReservar; }
+
     @Override
     public String getTipo() {
         return "Vocaloid";

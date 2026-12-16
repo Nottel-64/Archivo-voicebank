@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS voicebank (
     CONSTRAINT chk_vb_nombre CHECK (CHAR_LENGTH(TRIM(nombre)) > 0),
     CONSTRAINT chk_vb_max    CHECK (max_octavas BETWEEN 1.5 AND 3.5),
     CONSTRAINT chk_vb_min    CHECK (min_octavas BETWEEN 1.5 AND 3.5),
+    CONSTRAINT chk_vb_rango  CHECK (min_octavas <= max_octavas),
 
     -- Cada subtipo debe traer sus datos y no los del otro
     CONSTRAINT chk_vb_vocaloid CHECK (

@@ -1,0 +1,36 @@
+/* Fondo celeste y botones turquesa */
+.fondo {
+    -fx-background-color: #d9f1fb;
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b5d6b;
+}
+
+.label {
+    -fx-text-fill: #12404a;
+}
+
+.button {
+    -fx-background-color: #1abc9c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #16a085;
+}
+
+.mensaje-ok {
+    -fx-text-fill: #1e7e34;
+    -fx-font-weight: bold;
+}
+
+.mensaje-error {
+    -fx-text-fill: #c0392b;
+    -fx-font-weight: bold;
+}
